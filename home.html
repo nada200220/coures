@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+ .nav1{
+    background-color: rgb(16, 15, 16);
+ }
+.div1{
+    font-size: 40px;
+    background-color: rgb(5, 107, 22);
+}
+
+
+
+</style>
+<body>
+    <nav class="nav1">
+    <a href=""> الصفحة الرئيسية</a>
+    <a href="تسجيل الدخول.html"> تسجيل الدخول</a>
+    <a href="انشاء حساب.html"> انشاء الحساب</a>
+    </nav>
+<div class="div1">
+<h2>مرحبا بك في المتجر الذكي</h2>
+<img src="WhatsApp Image 2026-04-04 at 9.31.10 AM.jpeg" alt="">
+<p> <button>انضم الينا</button></p>
+</div>
+<footer>
+    <a href="">nada@gmail.com</a>
+     <p>0595168009</p>
+     <!-- مربع النص وزر الإرسال -->
+<input type="text" id="userInput" placeholder="اسأل Gemini...">
+<button onclick="askAI()">إرسال</button>
+<script>
+async function askAI() {
+    const prompt = document.getElementById("userInput").value;
+    const responseArea = document.getElementById("responseArea");
+
+    if (!prompt) {
+        alert("من فضلك اكتب سؤالاً أولاً");
+        return;
+    }
+
+    responseArea.innerText = "جاري الاتصال بـ Gemini...";
+
+    try {
+        // المفتاح الجديد الخاص بكِ
+        const apiKey = "AIzaSyC5_7keZzxTN5gGgr96MS_vxFumT9j7swI";
+        
+        // الرابط المحدث (v1beta مع اسم الموديل الكامل لضمان التوافق)
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+
+        const response = await fetch(url, {
+            method: "POST",
+            
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                contents: [{
+                    parts: [{ text: prompt }]
+                }]
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.error) {
+            console.error("خطأ من جوجل:", data.error);
+            responseArea.innerText = "خطأ: " + data.error.message;
+        } else if (data.candidates && data.candidates[0].content) {
+            // عرض رد الذكاء الاصطناعي
+            const aiResponse = data.candidates[0].content.parts[0].text;
+            responseArea.innerText = aiResponse;
+        } else {
+            responseArea.innerText = "وصل رد فارغ من السيرفر، حاول مرة أخرى.";
+        }
+
+    } catch (error) {
+        console.error("خطأ في الشبكة:", error);
+        responseArea.innerText = "حدث خطأ في الاتصال بالإنترنت.";
+    }
+}
+</script>
+<!-- مكان عرض الرد -->
+<div id="responseArea"></div>
+</footer>
+
+</body>
+</html>

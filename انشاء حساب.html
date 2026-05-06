@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>إنشاء حساب</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: #f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+
+.card{
+    background:white;
+    padding:30px;
+    width:350px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+#msg{
+    margin-top:10px;
+}
+a{
+    display:block;
+    margin-top:10px;
+    color:blue;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>إنشاء حساب</h2>
+
+    <input type="text" id="name" placeholder="الاسم">
+    <input type="email" id="email" placeholder="البريد">
+    <input type="password" id="password" placeholder="كلمة المرور">
+    <input type="password" id="confirm" placeholder="تأكيد كلمة المرور">
+
+    <button onclick="signup()">إنشاء حساب</button>
+
+    <p id="msg"></p>
+
+    <a href="تسجيل الدخول.html">لديك حساب؟ تسجيل دخول</a>
+</div>
+
+<script>
+function signup(){
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const confirm = document.getElementById("confirm").value.trim();
+    const msg = document.getElementById("msg");
+
+    if(name === "" || email === "" || password === "" || confirm === ""){
+        msg.innerText = "يرجى تعبئة جميع الحقول";
+        msg.style.color = "red";
+    }
+    else if(password !== confirm){
+        msg.innerText = "كلمة المرور غير متطابقة";
+        msg.style.color = "red";
+    }
+else{
+    // حفظ البيانات
+    localStorage.setItem("email", email);
+    localStorage.setItem("password", password);
+    localStorage.setItem("name", name);
+
+    msg.innerText = "تم إنشاء الحساب بنجاح ";
+    msg.style.color = "green";
+
+    setTimeout(() => {
+        window.location.href = "تسجيل الدخول.html";
+    }, 1000);
+
+// setTimeout(() => {
+//     alert("مرحبا");
+// }, 2000);
+}
+}
+</script>
+
+</body>
+</html>

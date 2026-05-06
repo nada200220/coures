@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تسجيل الدخول</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    width:350px;
+    border-radius:10px;
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#2575fc;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+#msg{
+    margin-top:10px;
+}
+
+a{
+    display:block;
+    margin-top:10px;
+    color:#2575fc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>تسجيل الدخول</h2>
+
+    <input type="email" id="email" placeholder="البريد">
+    <input type="password" id="password" placeholder="كلمة المرور">
+
+    <button onclick="login()">دخول</button>
+
+    <p id="msg"></p>
+
+    <a href="انشاء حساب.html">إنشاء حساب</a>
+</div>
+
+<script>
+function login(){
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const msg = document.getElementById("msg");
+
+    const savedEmail = localStorage.getItem("email");
+    const savedPassword = localStorage.getItem("password");
+
+    if(email === "" || password === ""){
+        msg.innerText = "يرجى تعبئة الحقول";
+        msg.style.color = "red";
+    }
+    else if(email === savedEmail && password === savedPassword){
+        msg.innerText = "تم تسجيل الدخول بنجاح ";
+        msg.style.color = "green";
+
+          setTimeout(() => {
+        window.location.href = "home.html";
+    }, 1000);
+
+
+    }
+    else{
+        msg.innerText = "بيانات غير صحيحة ";
+        msg.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+            <p id="message"></p>
+
+ <form>
+            <input type="text" id="name" placeholder="الاسم">
+            <input type="email" id="email" placeholder="الإيميل">
+            <input type="password" id="password" placeholder="كلمة المرور">
+               <input type="number" id="age" placeholder="العمر">
+            <button type="button" onclick="sendData()">إرسال</button>
+        </form>
+
+    
+    <script>
+        function sendData() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let age = document.getElementById("age").value;
+            let message = document.getElementById("message");
+
+            if(name === "" || email === "" || password === ""  || age === "") {
+                message.innerText = "لو سمحتي عبي كل الحقول!";
+            } else {
+                message.innerText = "تم الإرسال بنجاح ";
+            }
+                }
+    </script>
+</body>
+</html>
